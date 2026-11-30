@@ -24,6 +24,10 @@ class Darpan < Formula
   # `brew install --build-bottle` + `brew bottle --no-rebuild`, the file renamed to
   # .all. and attached to the darpan-cli release; see the darpan-cli README.
 
+  bottle do
+    root_url "https://github.com/drpn-ai/darpan-cli/releases/download/v0.7.3"
+    sha256 cellar: :any_skip_relocation, all: "e717746a09fcfef50d7af52a50e5565a8a4fc11462a0c659917082138226a0f3"
+  end
 
   # No depends_on: a Homebrew dependency is upgraded on every install (node and
   # its libraries) and compiled from source on Macs Homebrew has no bottle for.
