@@ -66,7 +66,7 @@ class Darpan < Formula
 
   test do
     assert_match "darpan #{version}", shell_output("#{bin}/darpan version")
-    assert_match "Usage:", shell_output("#{bin}/darpan help 2>&1")
+    assert_match "darpan doctor", shell_output("#{bin}/darpan help 2>&1")
     assert_match "darpan login", shell_output("#{bin}/darpan help 2>&1")
   end
 end
