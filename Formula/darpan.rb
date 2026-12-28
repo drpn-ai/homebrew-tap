@@ -13,21 +13,16 @@
 class Darpan < Formula
   desc "Use Darpan from your terminal or Claude Code, or run a local Darpan stack"
   homepage "https://github.com/drpn-ai/darpan-cli"
-  url "https://github.com/drpn-ai/darpan-cli/releases/download/v0.10.0/darpan-0.10.0.tar.gz"
-  sha256 "1a2a4e64505ca084993b97a45e27742336110d6459f5922cb46a718782c60248"
+  url "https://github.com/drpn-ai/darpan-cli/releases/download/v0.11.0/darpan-0.11.0.tar.gz"
+  sha256 "6812a967be20bb2dccfec7bb27cf72eb5c245a66f1cd1032594e99d068bf53bd"
   license "Apache-2.0"
-  # version is inferred from the url (darpan-0.10.0.tar.gz)
+  # version is inferred from the url (darpan-0.11.0.tar.gz)
 
   # One bottle for every platform (the files are shell and TypeScript). Pouring a
   # bottle skips Homebrew's build checks, so an install never needs Xcode or the
   # Command Line Tools (macOS betas refuse to build with older ones). Built with
   # `brew install --build-bottle` + `brew bottle --no-rebuild`, the file renamed to
   # .all. and attached to the darpan-cli release; see the darpan-cli README.
-
-  bottle do
-    root_url "https://github.com/drpn-ai/darpan-cli/releases/download/v0.10.0"
-    sha256 cellar: :any_skip_relocation, all: "97de355f521a0a00827a5bfe9cfd7b6e59c61d29ab09d050aa4ac3588b2e3bf4"
-  end
 
   # No depends_on: a Homebrew dependency is upgraded on every install (node and
   # its libraries) and compiled from source on Macs Homebrew has no bottle for.
@@ -50,7 +45,7 @@ class Darpan < Formula
 
       Add it to Claude Code as an MCP server:
 
-        claude mcp add darpan -- darpan mcp
+        claude mcp add --scope user darpan -- darpan mcp
 
       The CLI must be turned on for you in each tenant; ask in Darpan under
       User settings > CLI sessions. Setup guide:
